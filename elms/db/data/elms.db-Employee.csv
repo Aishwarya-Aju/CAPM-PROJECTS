@@ -1,0 +1,6 @@
+EmpId,firstname,lastname,email,phone,dept_deptId,doj,ReportingManager_EmpId,role_roleId
+E101,aishu,nair,aish@gmail.com,9999999999,D101,2025-11-11,E102,R1
+E102,aarav,biju,pass@123,1234567891,D101,2024-10-02,null,R2
+E103,jeeva,ram,pass@123,1234566776,D102,2024-10-02,E105,R1
+E104,leela,krish,pass@123,888787899,D102,2024-10-02,E105,R2
+E105,anvi,lll,pass@123,3590234505,D102,2020-10-01,null,R2

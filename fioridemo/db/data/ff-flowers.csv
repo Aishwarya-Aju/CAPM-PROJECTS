@@ -1,0 +1,4 @@
+id,flowerName,quantity,cost,imageUrl
+1,Rose,10,14,images/rose.jpg
+2,lilly,15,12,images/lily.jpg
+3,Jasmin,14,10,images/jasmin.jpg

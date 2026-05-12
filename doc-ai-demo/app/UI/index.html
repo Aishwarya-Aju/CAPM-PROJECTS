@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html>
+<body>
+
+<h2>Upload Invoice</h2>
+
+<input type="file" id="fileInput" />
+<button id="uploadBtn">Upload</button>
+
+<pre id="result"></pre>
+
+<script>
+  document.getElementById("uploadBtn").addEventListener("click", async () => {
+
+    console.log("Button clicked ✅");
+
+    const file = document.getElementById("fileInput").files[0];
+
+    if (!file) {
+      alert("Please select a file");
+      return;
+    }
+
+    const formData = new FormData();
+    formData.append("file", file);
+
+    try {
+      const response = await fetch('/process', {
+        method: 'POST',
+        body: formData
+      });
+
+      console.log("Response status:", response.status);
+
+      const data = await response.json();
+
+      document.getElementById("result").innerText =
+        JSON.stringify(data, null, 2);
+
+    } catch (err) {
+      console.error("Frontend error:", err);
+    }
+
+  });
+</script>
+
+</body>
+</html>

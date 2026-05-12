@@ -1,0 +1,25 @@
+{
+  "name": "learnfiori",
+  "version": "1.0.0",
+  "dependencies": {
+    "@sap/cds": "^9.9.1"
+  },
+  "devDependencies": {
+    "@cap-js/sqlite": "^2",
+    "sqlite3": "^6.0.1",
+    "cds-plugin-ui5": "^0.13.0"
+  },
+  "scripts": {
+    "start": "cds-serve",
+    "watch-fiori": "cds watch --open ns.fiori/index.html?sap-ui-xx-viewCache=false --livereload false"
+  },
+  "private": true,
+  
+  
+  "workspaces": [
+    "app/*"
+  ],
+  "sapux": [
+    "app/fiori"
+  ]
+}

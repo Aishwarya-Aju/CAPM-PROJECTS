@@ -1,0 +1,25 @@
+{
+  "name": "map",
+  "version": "1.0.0",
+  "description": "A simple CAP project.",
+  "dependencies": {
+    "@sap-cloud-sdk/http-client": "^4.6.0",
+    "@sap/cds": "^9",
+    "axios": "^1.14.0",
+    "express": "^4"
+  },
+  "devDependencies": {
+    "@cap-js/sqlite": "^2"
+  },
+  "scripts": {
+    "start": "cds-serve"
+  },
+  "private": true,
+  "mydest": {
+        "kind": "odata-v4",
+        "credentials": {
+          "destination": "mydestination"
+        }
+      }
+
+}

@@ -1,0 +1,7 @@
+vehicleID,modelName,previousPrice,currentPrice,Status,state,createdBy
+TN101,Honda,100000,110000,Pending,TamilNadu,Aishu
+TN102,Scooty,95000,98000,Pending,TamilNadu,Aishu
+KL201,Pulsor,98000,105000,Pending,Kerala,Aishu
+KL202,JAVA,150000,165000,Pending,Kerala,Aishu
+KA301,Pulsar,110000,120000,Pending,Karnataka,Aishu
+KA302,RE,135000,140000,Pending,Karnataka,Aishu

@@ -1,0 +1,29 @@
+{
+  "name": "docaiproject",
+  "version": "1.0.0",
+  "dependencies": {
+    "@sap-cloud-sdk/connectivity": "^4.6.0",
+    "@sap-cloud-sdk/http-client": "^4.6.0",
+    "@sap/cds": "^9",
+    "axios": "^1.15.2",
+    "form-data": "^4.0.5",
+    "multer": "^2.1.1"
+  },
+  "devDependencies": {
+    "@cap-js/sqlite": "^2"
+  },
+  "scripts": {
+    "start": "cds-serve"
+  },
+  "private": true,
+ "cds": {
+  "requires": {
+    "DocumentAI": {
+      "kind": "rest",
+      "credentials": {
+        "url": "${VCAP_SERVICES.document-ai[0].credentials.uri}"
+      }
+    }
+  }
+}
+}

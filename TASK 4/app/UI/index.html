@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Vehicle Management System</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            text-align: center;
+            background-color: #f4f6f8;
+        }
+
+        h1 {
+            color: #2c3e50;
+        }
+
+        button {
+            padding: 10px 20px;
+            margin: 20px;
+            border: none;
+            background-color: #3498db;
+            color: white;
+            cursor: pointer;
+            border-radius: 5px;
+        }
+
+        button:hover {
+            background-color: #2980b9;
+        }
+
+        table {
+            margin: auto;
+            border-collapse: collapse;
+            width: 80%;
+            background: white;
+        }
+
+        th, td {
+            padding: 10px;
+            border: 1px solid #ddd;
+        }
+
+        th {
+            background-color: #2c3e50;
+            color: white;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h1> Vehicle Management System</h1>
+
+    <button onclick="loadDealers()">View All Dealers</button>
+
+    <table id="dealerTable">
+        <thead>
+            <tr>
+                <th>Dealer ID</th>
+                <th>Name</th>
+                <th>Location</th>
+                <th>State</th>
+                <th>Latitude</th>
+                <th>Longitude</th>
+                <th>See Map</th>
+            </tr>
+        </thead>
+        <tbody></tbody>
+    </table>
+    <div id="mapContainer" style="margin-top:20px; display:none;">
+    <h3>Dealer Location</h3>
+    <iframe id="mapFrame" width="600" height="400" style="border:0;"></iframe>
+</div>
+
+    <script>
+        async function loadDealers() {
+            try {
+                const response = await fetch('/odata/v4/vmsapi/Dealers');
+                const data = await response.json();
+                const tableBody = document.querySelector("#dealerTable tbody");
+                tableBody.innerHTML = "";
+
+                data.value.forEach(dealer => {
+                    const row = `
+                        <tr>
+                            <td>${dealer.dealerID}</td>
+                            <td>${dealer.dealerName}</td>
+                            <td>${dealer.location}</td>
+                            <td>${dealer.state}</td>
+                            <td>${dealer.latitude || 'N/A'}</td>
+                            <td>${dealer.longitude || 'N/A'}</td>
+                             <td><button onclick="showMap('${dealer.latitude}', '${dealer.longitude}')">
+                    View Map
+                </button></td>
+                        </tr>
+                    `;
+                    tableBody.innerHTML += row;
+                });
+
+            } catch (error) {
+                console.error("Error fetching dealers:", error);
+                alert("Failed to load dealers");
+            }
+        }
+
+        function showMap(lat, lon) {
+
+    lat = parseFloat(lat);
+    lon = parseFloat(lon);
+
+    if (isNaN(lat) || isNaN(lon)) {
+        alert("Location not available for this dealer");
+        return;
+    }
+
+    const mapUrl = `https://www.openstreetmap.org/export/embed.html?bbox=${lon - 0.05},${lat - 0.05},${lon + 0.05},${lat + 0.05}&layer=mapnik&marker=${lat},${lon}`;
+
+    document.getElementById("mapFrame").src = mapUrl;
+    document.getElementById("mapContainer").style.display = "block";
+}
+    </script>
+
+</body>
+</html>
+

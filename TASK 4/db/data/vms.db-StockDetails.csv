@@ -1,0 +1,7 @@
+stockID,vehicles_vehicleID,inStock,location
+s1,TN101,25,chennai
+s2,TN102,30,chennai
+s3,KL201,15,Kerala
+s4,KL202,35,Kerala
+s5,KA301,10,Karnataka
+s6,KA302,15,Karnataka

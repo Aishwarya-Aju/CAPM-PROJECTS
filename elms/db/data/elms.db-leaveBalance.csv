@@ -1,0 +1,6 @@
+balanceId,empID_EmpId,balance,casualLeave,sickLeave,earnedLeave,attendanceId_attendanceId
+B1,E101,18,12,5,1,A101
+B2,E102,12,10,2,0,A102
+B3,E103,18,12,5,1,A103
+B4,E104,18,12,5,1,A104
+B5,E105,18,12,5,1,A105
