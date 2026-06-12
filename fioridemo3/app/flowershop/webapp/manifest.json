@@ -24,6 +24,18 @@
           "odataVersion": "4.01"
         }
       }
+    },
+    "crossNavigation": {
+      "inbounds": {
+        "flowershop-display": {
+          "semanticObject": "flowershop",
+          "action": "display",
+          "signature": {
+            "parameters": {},
+            "additionalParameters": "allowed"
+          }
+        }
+      }
     }
   },
   "sap.ui": {
@@ -151,7 +163,7 @@
               "contextPath": "/Flowers",
               "content": {
                 "header": {
-                  "visible": false
+                  "visible": true
                 }
               }
             }
@@ -176,6 +188,9 @@
     "app": {
       "enableLazyLoading": true
     }
+  },
+  "sap.cloud": {
+    "public": true,
+    "service": "fioridemo3.service"
   }
 }
-

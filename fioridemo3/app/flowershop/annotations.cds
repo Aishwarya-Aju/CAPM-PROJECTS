@@ -37,7 +37,7 @@ UI.HeaderInfo:{
     Description:{
         Value : scientificName
     }
-},
+    },
 UI.SelectionFields:[status,category,color],
   UI.PresentationVariant:{
     Visualizations:['@UI.LineItem'],
@@ -161,6 +161,7 @@ UI.FieldGroup #shopdetails : {
         },
     ]
 },
+            
     UI.Facets                    : [
     {
         $Type : 'UI.ReferenceFacet',
@@ -195,7 +196,8 @@ UI.FieldGroup #shopdetails : {
             $Type: 'UI.DataFieldForAction',
             Action : 'CatalogService.markAsOutOfStock',
             Label : 'Close Stock',
-            Inline : true
+            Inline : true,
+            Criticality : #Positive
         },
         {
             $Type: 'UI.DataFieldForAction',
@@ -318,7 +320,6 @@ annotate CatalogService.Flowers actions {
             'discountPercent'
         ]
     };
-
     restockFlower @Common.SideEffects: {
         TargetProperties: [
             'quantity',
@@ -344,7 +345,18 @@ annotate CatalogService.Orders with @(
     ],
 
     UI.LineItem: [
-        {
+         {
+                $Type: 'UI.DataField',
+                Value: filename,
+                Label: 'File Name'
+            },
+ 
+            {
+                $Type: 'UI.DataField',
+                Value: File,
+                Label: 'Upload File'
+            },
+         {
             Value: customerName
         },
         {
@@ -372,7 +384,8 @@ annotate CatalogService.Orders with @(
             $Type: 'UI.DataFieldForAction',
             Action: 'CatalogService.cancelOrder',
             Label: 'Cancel'
-        }
+        },
+       
     ]
 );
 annotate CatalogService.Orders actions {
@@ -392,3 +405,11 @@ annotate CatalogService.Orders actions {
     };
 
 };
+annotate CatalogService.Orders with{
+ 
+    File
+    @Core.ContentDisposition.Filename:filename;
+ 
+      filetype @Core.IsMediaType;
+ 
+} ;

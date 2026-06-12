@@ -1,0 +1,45 @@
+{
+  "name": "EventMgmtSystem",
+  "version": "1.0.0",
+  "dependencies": {
+    "@cap-js/hana": "^2.8.0",
+    "@sap/cds": "^9",
+    "@sap/xsenv": "^6.2.1",
+    "@sap/xssec": "^4"
+  },
+  "devDependencies": {
+    "@cap-js/sqlite": "^2.4",
+    "@sap/cds-dk": "^9",
+    "cds-plugin-ui5": "^0.13.0"
+  },
+  "scripts": {
+    "start": "cds-serve",
+    "watch-organizerapp": "cds watch --open ems.organizerapp/index.html?sap-ui-xx-viewCache=false --livereload false",
+    "watch-employeeportal": "cds watch --open ems.employeeportal/index.html?sap-ui-xx-viewCache=false --livereload false"
+  },
+  "private": true,
+  "cds": {
+    "requires": {
+      "db": {
+        "kind": "hana"
+      },
+      "[hybrid]": {
+        "auth": "xsuaa"
+      },
+      "[production]": {
+        "auth": "xsuaa"
+      }
+    }
+  },
+  "workspaces": [
+    "app/*"
+  ],
+  "sapux": [
+    "app/organizerapp",
+    "app/employeeportal",
+    "app/employeeportal",
+    "app/employeeportal",
+    "app/employeeportal",
+    "app/employeeportal"
+  ]
+}

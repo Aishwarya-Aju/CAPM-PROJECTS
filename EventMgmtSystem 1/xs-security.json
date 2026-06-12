@@ -1,0 +1,32 @@
+{
+  
+  "scopes": [
+    {
+      "name": "$XSAPPNAME.Trial-X",
+      "description": "Trial-X"
+    },
+    {
+      "name": "$XSAPPNAME.Trial-Y",
+      "description": "Trial-Y"
+    }
+  ],
+  "attributes": [],
+  "role-templates": [
+    {
+      "name": "Trial-X",
+      "description": "generated",
+      "scope-references": [
+        "$XSAPPNAME.Trial-X"
+      ],
+      "attribute-references": []
+    },
+    {
+      "name": "Trial-Y",
+      "description": "generated",
+      "scope-references": [
+        "$XSAPPNAME.Trial-Y"
+      ],
+      "attribute-references": []
+    }
+  ]
+}

@@ -31,6 +31,7 @@ module.exports = cds.service.impl(function () {
             return { error: error.message };
         }
     });
+    
     this.on('getLocationbypincode', async (req) => {
         try{
            const pincode = req.data.pincode;

@@ -46,6 +46,9 @@ entity Orders : cuid {
     totalAmount       : Decimal(12,2);
     deliveryStatus    : String(30); // Pending, Delivered, Cancelled
     paymentStatus     : String(30); // Paid, Unpaid
-
+        File        : LargeBinary
+     @Core.MediaType:filetype;
+        filetype   : String;
+        filename    : String;
     flower            : Association to Flowers;
 }

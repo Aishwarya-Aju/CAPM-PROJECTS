@@ -1,0 +1,70 @@
+{
+  "name": "EventMgmtSystem",
+  "version": "1.0.0",
+  "dependencies": {
+    "@cap-js/hana": "^2.8.0",
+    "@sap-cloud-sdk/http-client": "^4.7.0",
+    "@sap/cds": "^9.9.1",
+    "@sap/xssec": "^4",
+    "axios": "^1.16.1",
+    "dotenv": "^17.4.2"
+  },
+  "devDependencies": {
+    "@cap-js/sqlite": "^2.4",
+    "@sap/cds-dk": "^9",
+    "cds-plugin-ui5": "^0.13.0"
+  },
+  "scripts": {
+    "start": "cds-serve",
+    "watch-organizerapp": "cds watch --open ems.organizerapp/index.html?sap-ui-xx-viewCache=false --livereload false",
+    "watch-employeeportal": "cds watch --open ems.employeeportal/index.html?sap-ui-xx-viewCache=false --livereload false"
+  },
+  "private": true,
+  "cds": {
+    "requires": {
+      "db": {
+        "kind": "hana"
+      }
+    },
+    "[production]": {
+      "requires": {
+        "auth": "xsuaa"
+      }
+    },
+    "[hybrid]": {
+      "requires": {
+        "auth": {
+          "kind": "mocked",
+          "users": {
+            "alice": {
+              "password": "alice",
+              "roles": [
+                "Organizer"
+              ]
+            },
+            "ram": {
+              "password": "ram",
+              "roles": [
+                "Employee"
+              ]
+            }
+          }
+        }
+      }
+    },
+    "destinations": true,
+    "html5-repo": true,
+    "workzone": true
+  },
+  "workspaces": [
+    "app/*"
+  ],
+  "sapux": [
+    "app/organizerapp",
+    "app/employeeportal",
+    "app/employeeportal",
+    "app/employeeportal",
+    "app/employeeportal",
+    "app/employeeportal"
+  ]
+}

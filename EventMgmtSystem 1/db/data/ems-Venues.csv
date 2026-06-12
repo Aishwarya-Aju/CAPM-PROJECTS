@@ -1,0 +1,4 @@
+ID,venueCode,name,location,capacity,facilities,imageUrl
+550e8400-e29b-41d4-a716-446655440001,VEN001,Grand Conference Hall,Chennai,500,"Projector,Sound System,WiFi,Air Conditioning",images/cc.jpg
+550e8400-e29b-41d4-a716-446655440002,VEN002,Tech Park Auditorium,Bangalore,300,"LED Screen,Microphones,Parking,Cafeteria",images/seminar.jpg
+550e8400-e29b-41d4-a716-446655440003,VEN003,Corporate Training Center,Hyderabad,200,"Smart Boards,WiFi,Conference Rooms,Refreshments",images/tt.jpg

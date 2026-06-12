@@ -94,10 +94,9 @@ console.log(newQuantity);
                 status: newStatus
             })
             .where({ID});
-        if(newQuantity){
+        if(newQuantity<10){
             req.warn('stock is low!!!!');
-            
-        }
+                  }
 req.info({
         message: 'Flower reStock successfully!'
     });

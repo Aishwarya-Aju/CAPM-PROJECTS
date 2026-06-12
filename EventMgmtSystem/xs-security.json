@@ -1,0 +1,33 @@
+{
+  "xsappname": "EventMgmtSystem-${org}-${space}",
+  "tenant-mode": "dedicated",
+  "scopes": [
+    {
+      "name": "$XSAPPNAME.Employee",
+      "description": "Employee"
+    },
+    {
+      "name": "$XSAPPNAME.Organizer",
+      "description": "Organizer"
+    }
+  ],
+  "attributes": [],
+  "role-templates": [
+    {
+      "name": "Employee",
+      "description": "generated",
+      "scope-references": [
+        "$XSAPPNAME.Employee"
+      ],
+      "attribute-references": []
+    },
+    {
+      "name": "Organizer",
+      "description": "generated",
+      "scope-references": [
+        "$XSAPPNAME.Organizer"
+      ],
+      "attribute-references": []
+    }
+  ]
+}
